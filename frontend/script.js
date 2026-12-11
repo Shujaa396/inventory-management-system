@@ -97,7 +97,7 @@
   $("year").textContent=new Date().getFullYear();
   if(!db){products=loadLocal();render();$("demoNotice").hidden=false}
   else{
-    $("demoNotice").hidden=true;
+    $("demoNotice").hidden=true;$("appShell").classList.add("locked");$("authGate").classList.add("visible");
     db.auth.getSession().then(async({data,error})=>{
       if(error){showAuth(error.message);return}
       currentUser=data.session?.user||null;
