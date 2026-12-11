@@ -7,7 +7,7 @@ InventoryHub uses Supabase Auth and PostgreSQL. Each signed-in user owns a separ
 1. Create a project at https://supabase.com/dashboard.
 2. Choose a strong database password and save it privately.
 3. Open **Project Settings → API** (or **Data API**) and copy the Project URL and the publishable/anon key.
-4. Do not use the `service_role` key in browser code. It bypasses RLS and must remain secret.
+4. Never use the `service_role` key in browser code. It bypasses RLS and must remain secret.
 
 ## 2. Create the database table and security policies
 
@@ -20,12 +20,12 @@ The migration adds ownership constraints, validation checks, indexes, timestamps
 
 ## 3. Configure the frontend
 
-1. Copy `frontend/supabase-config.example.js` to `frontend/supabase-config.js`.
-2. Paste the Project URL and publishable/anon key into that file.
-3. Keep `supabase-config.js` out of Git. It is already listed in `.gitignore`.
-4. Deploy the updated frontend.
+1. Open `frontend/supabase-config.js`.
+2. Set `url` to your Supabase Project URL.
+3. Set `anonKey` to your Supabase publishable/anon key.
+4. Commit and deploy the file so the static Vercel frontend can load it.
 
-The browser key is public by design; database safety comes from Auth plus RLS, not from hiding this key.
+The publishable/anon key is public by design. It is safe to ship in browser code only when RLS is enabled and policies are correct. Never put the `service_role` key, database password, or another secret in this file.
 
 ## 4. Enable authentication
 
@@ -37,9 +37,9 @@ Users can register and sign in through the InventoryHub sign-in panel. If confir
 
 Create two test accounts. Add products to account A, sign out, and sign in as account B. Account B must not see or modify account A's records. Also test add, edit, delete, search, filtering, and CSV export.
 
-## Deployment notes
+## Deployment and security notes
 
-- Add `frontend/supabase-config.js` locally or through your deployment process; do not commit real project keys.
-- The publishable/anon key is safe to expose only while RLS is correctly enabled and policies are in place.
+- The frontend uses the Supabase publishable/anon key only; RLS enforces ownership.
 - Never expose the database password or `service_role` key in frontend files, GitHub, or Vercel client-side environment variables.
+- Configure production email delivery, Site URL, and redirect URLs before onboarding customers.
 - Back up production data using Supabase's supported backup options.
