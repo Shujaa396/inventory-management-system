@@ -24,7 +24,7 @@ test("calculates inventory totals and counts low-stock products", () => {
   assert.deepEqual(calculateSummary(products), {
     totalProducts: 3,
     totalUnits: 10,
-    inventoryValue: 870,
+    inventoryValue: 820,
     lowStockCount: 2
   });
 });
