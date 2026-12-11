@@ -50,7 +50,7 @@
     try{
       setBusy(true);
       if(db){
-        const result=id?await db.from("inventory_items").update(item).eq("id",id).select().single():await db.from("inventory_items").insert(item).select().single();
+        const result=id?await db.from("inventory_items").update(item).eq("id",id).select().single():await db.from("inventory_items").insert({...item,user_id:currentUser.id}).select().single();
         if(result.error)throw result.error;
         if(id)products=products.map(p=>p.id===id?{...result.data,price:Number(result.data.price)}:p);
         else products=[{...result.data,price:Number(result.data.price)},...products];
