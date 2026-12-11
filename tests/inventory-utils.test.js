@@ -46,8 +46,24 @@ test("rejects negative prices and fractional quantities", () => {
   assert.match(validateProduct({ name: "Item", category: "Tools", price: 1, quantity: 1.5, threshold: 1 }), /Quantity/);
 });
 
-test("accepts valid product data", () => {
+test("rejects blank, null, and non-finite numeric values", () => {
+  const valid = { name: "Item", category: "Tools", price: 1, quantity: 1, threshold: 1 };
+  assert.match(validateProduct({ ...valid, price: "" }), /Price/);
+  assert.match(validateProduct({ ...valid, price: "   " }), /Price/);
+  assert.match(validateProduct({ ...valid, price: null }), /Price/);
+  assert.match(validateProduct({ ...valid, price: Infinity }), /Price/);
+  assert.match(validateProduct({ ...valid, quantity: "" }), /Quantity/);
+  assert.match(validateProduct({ ...valid, quantity: null }), /Quantity/);
+  assert.match(validateProduct({ ...valid, threshold: "" }), /threshold/);
+  assert.match(validateProduct({ ...valid, threshold: undefined }), /threshold/);
+});
+
+test("accepts valid product data including zero values", () => {
   assert.equal(validateProduct({ name: "Item", category: "Tools", price: 0, quantity: 0, threshold: 0 }), "");
+});
+
+test("rejects missing product objects safely", () => {
+  assert.match(validateProduct(), /required/);
 });
 
 test("escapes quotes and preserves CSV row structure", () => {
