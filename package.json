@@ -1,12 +1,12 @@
 {
   "name": "inventoryhub",
   "version": "1.0.0",
-  "description": "",
+  "description": "A responsive inventory dashboard with Supabase authentication and PostgreSQL persistence.",
   "main": "index.js",
   "scripts": {
-    "test": "node --test"
+    "test": "node --check frontend/script.js && node --check frontend/inventory-utils.js && node --test"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["inventory", "supabase", "postgresql", "javascript"],
+  "author": "Syed Shujaa Hussain",
   "license": "ISC"
 }
