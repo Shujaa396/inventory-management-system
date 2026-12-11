@@ -1,74 +1,79 @@
 # InventoryHub — Inventory Management
 
-InventoryHub is a responsive inventory dashboard built with HTML, CSS, and vanilla JavaScript. It helps a small business track products, quantities, stock thresholds, and estimated inventory value through a clean browser-based interface.
+InventoryHub is a responsive inventory dashboard built with HTML, CSS, and vanilla JavaScript. It supports product management, stock monitoring, search, filtering, and CSV export.
 
 ## Project status
 
-The current deployable frontend is a **single-browser demo**. Product records are stored in the browser with `localStorage`; they are not synchronized between devices or users.
+InventoryHub supports two modes:
 
-The repository also contains an Express API prototype in `backend/`. That prototype currently stores records in server memory and is **not connected to the frontend**. Its data resets when the server restarts, so it must not be treated as production persistence.
+- **Supabase cloud mode:** Email authentication and PostgreSQL persistence. Each signed-in user can access only their own inventory through database-enforced Row Level Security (RLS).
+- **Demo mode:** If Supabase is not configured, the app runs with sample data and browser `localStorage`. This mode is limited to the current browser and device.
+
+The Supabase integration is ready to configure. A live Supabase project must be created and its Project URL and publishable/anon key added to `frontend/supabase-config.js` before cloud mode can be used.
 
 ## Features
 
 - Dashboard metrics for product count, units in stock, inventory value, and low-stock alerts
+- Email sign-up and sign-in through Supabase Auth
+- Persistent PostgreSQL inventory records
+- Per-user data isolation enforced by PostgreSQL RLS
 - Add, edit, and delete products
 - Search by product name, SKU, or category
 - Filter by category and stock status
 - Configurable low-stock thresholds
 - CSV export
 - Responsive desktop and mobile layout
-- Browser-based persistence using `localStorage`
 - Form validation and duplicate-SKU checks
+- Browser-only demo fallback when cloud credentials are not configured
 
 ## Tech stack
 
 - Frontend: HTML5, CSS3, vanilla JavaScript
-- Browser storage: `localStorage`
-- API prototype: Node.js and Express
+- Authentication: Supabase Auth (email/password)
+- Database: Supabase PostgreSQL
+- Data security: PostgreSQL Row Level Security
+- Tests: Node.js built-in test runner
 
-## Run the frontend locally
+## Configure Supabase
 
-Requirements: Node.js and npm (for the optional static server).
+Follow [SUPABASE_SETUP.md](SUPABASE_SETUP.md). In summary:
 
-Open `frontend/index.html` directly in a browser, or run:
+1. Create a Supabase project.
+2. Run `supabase/migrations/001_inventory_items.sql` in its SQL Editor.
+3. Add the project URL and publishable/anon key to `frontend/supabase-config.js`.
+4. Enable email authentication and configure your deployed domain in Supabase Auth URL settings.
+5. Deploy the frontend and test with two separate accounts to verify data isolation.
+
+The publishable/anon key is intended for browser use. Never put the Supabase `service_role` key, database password, or other secret in frontend code.
+
+## Run locally
+
+Requirements: Node.js and npm.
+
+From the repository root:
 
 ```bash
+npm test
 npx serve frontend
 ```
 
-## Run the API prototype
+Open the local URL printed by `serve`. For cloud mode, configure `frontend/supabase-config.js` first. Without it, the app runs in demo mode.
 
-```bash
-cd backend
-npm install
-npm start
-```
+## Deploy on Vercel
 
-The prototype listens on `http://localhost:5000` and currently exposes:
+The existing Vercel project serves the `frontend` directory as a static site. Keep that Root Directory setting. Ensure `supabase-config.js` is present in the deployed frontend with the Supabase Project URL and publishable/anon key. Configure the same deployed domain in Supabase Authentication's Site URL and redirect URL allowlist.
 
-- `GET /api/inventory` — returns the in-memory inventory list
-- `POST /api/inventory` — appends a submitted item to the in-memory list
+## Database security
 
-This API is a learning prototype: it currently has no database, authentication, request validation, or durable storage, and it is not wired into the dashboard.
+The migration creates `public.inventory_items`, validates product values, and enables RLS. All read, insert, update, and delete policies require `auth.uid() = user_id`. The `user_id` foreign key references `auth.users` and is automatically removed when its account is deleted.
 
-## Deploy the frontend on Vercel
+## Known limitations
 
-The Vercel project is configured to use `frontend` as its Root Directory and serve it as a static site. Push changes to the deployment branch to trigger a deployment.
-
-## Data and production-readiness notes
-
-- Browser data belongs to the current browser profile on the current device.
-- Clearing browser storage can remove locally saved inventory.
-- CSV export is available as a manual backup.
-- The current Express API uses process memory and is not suitable for production data.
-- Do not enter real customer, supplier, or commercially sensitive information into this demo.
-
-## Planned improvements
-
-1. Add a persistent database-backed API and connect the frontend to it.
-2. Add authentication and role-based access before enabling shared business data.
-3. Add server-side validation, structured errors, and deployment configuration.
-4. Add screenshots and a short product walkthrough for the project portfolio.
+- Authentication currently supports email/password; social login and multi-role staff permissions are not included.
+- The app uses the Supabase browser client directly. Database access is protected by RLS; no service-role credential is exposed.
+- The demo fallback uses browser storage and is not shared or backed up automatically.
+- Inventory values are displayed in USD in the current interface.
+- Production email delivery, backups, and account recovery settings should be reviewed in the Supabase project before onboarding real customers.
 
 ## Repository
 
