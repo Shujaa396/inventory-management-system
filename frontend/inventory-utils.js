@@ -28,17 +28,19 @@ const InventoryUtils = (() => {
     });
   }
 
-  function validateProduct(product) {
+  function validateProduct(product = {}) {
     if (!String(product.name || "").trim() || !String(product.category || "").trim()) {
       return "Product name and category are required.";
     }
-    if (!Number.isFinite(Number(product.price)) || Number(product.price) < 0) {
+
+    const hasValue = value => value !== null && value !== undefined && String(value).trim() !== "";
+    if (!hasValue(product.price) || !Number.isFinite(Number(product.price)) || Number(product.price) < 0) {
       return "Price must be a non-negative number.";
     }
-    if (!Number.isInteger(Number(product.quantity)) || Number(product.quantity) < 0) {
+    if (!hasValue(product.quantity) || !Number.isInteger(Number(product.quantity)) || Number(product.quantity) < 0) {
       return "Quantity must be a non-negative whole number.";
     }
-    if (!Number.isInteger(Number(product.threshold)) || Number(product.threshold) < 0) {
+    if (!hasValue(product.threshold) || !Number.isInteger(Number(product.threshold)) || Number(product.threshold) < 0) {
       return "Low-stock threshold must be a non-negative whole number.";
     }
     return "";
