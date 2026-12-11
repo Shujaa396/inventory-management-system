@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
+  <div class="auth-gate" id="authGate" aria-live="polite"><form class="auth-card" id="authForm"><div class="brand auth-brand"><span class="brand-icon">I</span><span>Inventory<span class="brand-light">Hub</span></span></div><div class="eyebrow">SECURE WORKSPACE</div><h1 id="authTitle">Welcome back</h1><p>Sign in to access your cloud inventory, synced securely to your account.</p><input type="hidden" id="authMode" value="signin"><label class="field">Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label><label class="field">Password<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label><div class="auth-error" id="authError" role="alert"></div><button class="primary-btn auth-submit" id="authSubmit" type="submit">Sign in</button><button class="auth-toggle" id="authToggle" type="button">New to InventoryHub? Create an account</button></form></div>\n  <div class="demo-notice" id="demoNotice" hidden>Supabase is not configured yet. You are using browser-only demo mode; data does not sync between devices.</div>\n  <div class="app-shell" id="appShell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" aria-label="InventoryHub home"><span class="brand-icon">I</span><span>Inventory<span class="brand-light">Hub</span></span></a>
       <div class="side-label">WORKSPACE</div>
@@ -29,7 +29,7 @@
       <header class="topbar">
         <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
         <div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div>
-        <div class="top-actions"><span class="live-dot"></span><span class="saved-label">Changes save automatically</span><button class="top-avatar" title="Workspace admin">SH</button></div>
+        <div class="top-actions"><span class="live-dot"></span><span class="saved-label" id="storageLabel">Demo mode • saved only in this browser</span><span class="user-email" id="userEmail">Demo workspace</span><button class="secondary-btn signout-btn" id="signOutBtn" hidden>Sign out</button></div>
       </header>
       <section class="page-content" id="overview">
         <div class="page-heading"><div><div class="eyebrow">INVENTORY CONTROL CENTER</div><h1>Good day, Shujaa <span>✦</span></h1><p>Here's what's happening with your inventory today.</p></div><button class="primary-btn" id="addProductBtn"><span>＋</span> Add product</button></div>
