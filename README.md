@@ -65,11 +65,10 @@ The Vercel project is configured to use `frontend` as its Root Directory and ser
 
 ## Planned improvements
 
-1. Add automated tests for product validation, stock status, calculations, and CSV export.
-2. Add a persistent database-backed API and connect the frontend to it.
-3. Add authentication and role-based access before enabling shared business data.
-4. Add server-side validation, structured errors, and deployment configuration.
-5. Add screenshots and a short product walkthrough for the project portfolio.
+1. Add a persistent database-backed API and connect the frontend to it.
+2. Add authentication and role-based access before enabling shared business data.
+3. Add server-side validation, structured errors, and deployment configuration.
+4. Add screenshots and a short product walkthrough for the project portfolio.
 
 ## Repository
 
